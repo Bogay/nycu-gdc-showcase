@@ -1,3 +1,6 @@
+import { winter, WINTER } from './winter.js';
+export { WinterViews } from './winter.js';
+
 const VALID_IDS = new Set([
   'ashlight-ii',
   'astral-siphon',
@@ -39,6 +42,9 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
     const method = request.method;
+
+    // 2026 冬季展有自己的 API 和儲存空間，見 winter.js
+    if (pathname.startsWith(`${WINTER}/api/`)) return winter(request, env, url);
 
     // GET /api/views — all project view counts
     if (pathname === '/api/views' && method === 'GET') {

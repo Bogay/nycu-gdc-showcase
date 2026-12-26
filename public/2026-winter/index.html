@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Winter Showcase 線上展覽</title>
+<meta name="claude:search" content="遊戲社團期末展的線上展覽頁草稿。海報風的紙色天空、紅日、狐狸和紫色草坡上，漂著六片三角碎片，每片是一件作品，點開會展開成視窗，裡面有介紹、作者、操作方式和連結。游標會帶著一片能看見線框的碎片，第一次進來有可以跳過的開場運鏡。也可以叫做作品集、線上策展或 game showcase。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff9100">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..800&family=Rubik:wght@400..900&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+<div class="sc" id="sc">
+  <section class="sc-stage" id="sc-stage" aria-label="展覽入口">
+    <div class="sc-world" aria-hidden="true">
+      <picture><source media="(max-width:999px)" srcset="images/world-tall.webp"><img src="images/world-wide.webp" alt=""></picture>
+      <canvas id="sc-canvas"></canvas>
+      <svg class="sc-lens" id="sc-lens"><polygon/><polygon/></svg>
+    </div>
+    <div class="sc-top">
+      <a class="sc-home" href="https://www.nycu-gdc.org/" target="_blank" rel="noopener">NYCU GDC</a>
+      <span class="sc-term" id="sc-term"></span>
+      <button class="sc-link" id="sc-replay" type="button" hidden>重播開場</button>
+      <button class="sc-pause" id="sc-pause" type="button" aria-pressed="false"><i></i><span>暫停</span></button>
+    </div>
+    <div class="sc-title">
+      <h1 id="sc-h1"><span data-t="Winter">Winter</span><br><span data-t="Showcase.">Showcase.</span></h1>
+      <p class="sc-when" id="sc-when"></p>
+      <p class="sc-hint" id="sc-hint" aria-live="polite"></p>
+    </div>
+    <ul class="sc-strip" id="sc-strip" aria-label="參展作品"></ul>
+    <button class="sc-skip" id="sc-skip" type="button">跳過，直接看作品</button>
+  </section>
+
+  <section class="sc-day">
+    <p class="sc-note" id="sc-note"></p>
+    <h2>當天流程</h2>
+    <dl id="sc-schedule"></dl>
+    <button class="sc-link" id="sc-reset" type="button" hidden>把草坡變回還沒修的樣子</button>
+  </section>
+
+  <footer class="sc-foot">
+    <div class="sc-join">
+      <div class="sc-run" aria-hidden="true"><span>Fun to Play, Play to Live, Live for Fun</span><span>Fun to Play, Play to Live, Live for Fun</span></div>
+      <p>加入我們，一起做遊戲！</p>
+      <a href="https://discord.gg/7tUWM2Dj53" target="_blank" rel="noopener">Discord 社群</a>
+      <a class="dark" href="https://linktr.ee/nycugdc" target="_blank" rel="noopener">其他連結</a>
+    </div>
+    <div class="sc-end">
+      <img src="images/logo_white.png" alt="" width="80" height="80"><p><small>陽明交通大學</small>遊戲設計社</p>
+      <nav aria-label="社團官網"><a href="https://www.nycu-gdc.org/" target="_blank" rel="noopener">Home</a><a href="https://www.nycu-gdc.org/events" target="_blank" rel="noopener">Event &amp; Course</a><a href="https://www.nycu-gdc.org/games" target="_blank" rel="noopener">Games</a></nav>
+    </div>
+  </footer>
+
+  <dialog class="sc-win" id="sc-win" aria-labelledby="sc-win-name">
+    <div class="sc-bar"><span id="sc-win-group"></span>
+      <button type="button" id="sc-min" aria-label="縮回碎片"><svg viewBox="0 0 16 16"><path d="M2 8h12"/></svg></button>
+      <button type="button" id="sc-max" aria-label="放大視窗" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg></button>
+      <button type="button" id="sc-close" aria-label="關閉"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="sc-body" id="sc-body" tabindex="-1"></div>
+    <div class="sc-turn"><button type="button" id="sc-prev"></button><button type="button" id="sc-next"></button></div>
+  </dialog>
+</div>
+<script src="data.js"></script>
+<script src="showcase.js"></script>
+</body>
+</html>

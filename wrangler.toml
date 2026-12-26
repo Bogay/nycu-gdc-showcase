@@ -11,3 +11,12 @@ binding = "ASSETS"
 [[kv_namespaces]]
 binding = "VIEWS_KV"
 id = "6d5ceb4c5b2848648ef8bb2de0be5e98"
+
+# 2026 冬季展的瀏覽次數（worker/src/winter.js）。第一次部署時自動建立，不用另外開
+[[durable_objects.bindings]]
+name = "WINTER_VIEWS"
+class_name = "WinterViews"
+
+[[migrations]]
+tag = "winter-2026"
+new_sqlite_classes = ["WinterViews"]
