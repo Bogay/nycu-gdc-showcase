@@ -7,7 +7,8 @@
 ## 加作品、改內容
 
 1. 圖片放進 `public/2026-winter/images/works/`。主視覺用 16:9，寬 1600 px 左右就夠，存成 WebP 或 JPG；角色圖用去背的 PNG 或 WebP。
-2. 改 `public/2026-winter/data.js`，每個欄位的說明寫在檔案最上面。只有 `name` 必填，沒有的欄位整行刪掉。
+2. 海報（可以不放）存成 WebP，放進 `public/2026-winter/images/posters/`，在作品裡加一行 `poster: 'images/posters/檔名.webp'`，視窗就會多一個「看海報」按鈕。寬 1360 px 左右，手機上放大後小字才看得清楚。放之前先看一下有沒有學號或聯絡方式。
+3. 改 `public/2026-winter/data.js`，每個欄位的說明寫在檔案最上面。只有 `name` 必填，沒有的欄位整行刪掉。
 
 角色建模組的作品直接加在 `exhibits` 最後面，`course` 填 `'character'`，去背圖加上 `cutout: true`。不屬於任何課程的學生團隊作品，`course` 填 `'team'`。加幾件都可以，版面會自己重排。
 

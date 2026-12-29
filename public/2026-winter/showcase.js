@@ -75,6 +75,17 @@ function trailer(u, text, pic) { const a = link(u, text), id = u.match(/(?:youtu
 // 遊戲畫面：點小圖換到上面（左邊）的大圖，第一張是主視覺
 function gallery(x, shots, img, pic) { const all = [x.image, ...shots].filter(Boolean), bs = all.map((u, i) => el('button', { type: 'button', ariaPressed: i === 0 ? 'true' : 'false', ariaLabel: i || !x.image ? `遊戲畫面 ${x.image ? i : i + 1}` : '主視覺' }, el('img', { src: u, alt: '', loading: 'lazy' })));
   bs.forEach((b, i) => { b.firstChild.onerror = () => b.remove(); b.onclick = () => { img.src = all[i]; img.alt = `${x.name}的${b.ariaLabel}`; if (img.parentNode !== pic) pic.replaceChildren(img); bs.forEach(c => c.ariaPressed = c === b ? 'true' : 'false'); }; }); return el('div', { className: 'sc-shots' }, ...bs); }
+// 海報：先看整張，點一下（或按「放大」）換成原尺寸，可以捲動看小字
+const poster = $('sc-poster'), sheet = $('sc-sheet'), zoomBtn = $('sc-poster-zoom');
+function zoom(on, fx = .5, fy = 0) { sheet.classList.toggle('big', on); zoomBtn.ariaPressed = on; zoomBtn.textContent = on ? '看整張' : '放大'; const g = sheet.firstChild; if (on) { sheet.scrollLeft = g.offsetWidth * fx - sheet.clientWidth / 2; sheet.scrollTop = g.offsetHeight * fy - sheet.clientHeight / 2; } }
+function showPoster(x) {
+  const g = el('img', { src: x.poster, alt: x.name + '的海報' }); g.onerror = () => { zoomBtn.hidden = true; sheet.replaceChildren(el('p', {}, '海報載不出來，關掉再開一次試試。')); };
+  g.onclick = e => { const b = g.getBoundingClientRect(); zoom(!sheet.classList.contains('big'), (e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); };
+  $('sc-poster-name').textContent = x.name + ' 海報'; zoomBtn.hidden = false; sheet.replaceChildren(g); zoom(false); poster.showModal(); sheet.focus({ preventScroll: true });
+}
+zoomBtn.onclick = () => zoom(!sheet.classList.contains('big')); $('sc-poster-close').onclick = () => poster.close();
+sheet.onclick = e => { if (e.target === sheet) poster.close(); };
+const posterLink = x => { const a = link(x.poster, '看海報'); a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); showPoster(x); }); return a; };
 const link = (href, text, cls) => el('a', { href, target: '_blank', rel: 'noopener', className: cls || '' }, text), safe = u => { try { return /^https?:$/.test(new URL(u, location.href).protocol) ? u : null; } catch { return null; } };
 function fill(i) {
   const x = items[i], itch = safe(x.itch), tr = safe(x.trailer), demo = safe(x.demo), shots = x.shots || [], au = x.authors?.filter(a => a.name) || [], ct = x.controls || [], gp = x.gameplay || [];
@@ -88,7 +99,7 @@ function fill(i) {
       el('div', { className: 'sc-info', tabIndex: -1 }, el('p', { className: 'sc-group' }, x.group || '', x.genre ? x.group ? el('span', {}, x.genre) : x.genre : null), el('h2', { id: 'sc-win-name' }, x.name), x.tagline ? el('p', { className: 'sc-tag' }, x.tagline) : null, shots.length ? gallery(x, shots, img, pic) : null,
         x.story ? el('h3', {}, '故事') : null, x.story ? el('p', { className: 'sc-story' }, x.story) : null, gp.length ? el('h3', {}, '核心玩法') : null, gp.length ? el('ul', { className: 'sc-play' }, ...gp.map(g => el('li', {}, g))) : null,
         el('div', { className: 'sc-more' }, list('作者', au.map(a => el('li', {}, el('b', {}, a.name), a.role ? el('span', {}, a.role) : null))), ct.length ? list('操作方式', ct.map(([k, d]) => el('li', {}, el('kbd', {}, k), el('span', {}, d)))) : list('人數', x.players ? [el('li', {}, x.players)] : []))),
-      el('p', { className: 'sc-go' }, itch ? link(itch, '到 itch.io 玩', 'main') : null, tr ? trailer(tr, '看預告片', pic) : null, demo ? trailer(demo, '看 Demo', pic) : null)));
+      el('p', { className: 'sc-go' }, itch ? link(itch, '到 itch.io 玩', 'main') : null, tr ? trailer(tr, '看預告片', pic) : null, demo ? trailer(demo, '看 Demo', pic) : null, safe(x.poster) ? posterLink(x) : null)));
   showViews();
   const n = items.length; $('sc-win-group').textContent = `第 ${i + 1} 件，共 ${n} 件`; const p = items[(i + n - 1) % n], q = items[(i + 1) % n];
   $('sc-prev').textContent = '上一件：' + p.name; $('sc-next').textContent = '下一件：' + q.name; document.querySelector('.sc-turn').hidden = n < 2;
@@ -98,12 +109,12 @@ const small = i => { // 碎片 ↔ 視窗的變形
   return { transform: `translate(${r.left + r.width / 2 - w.left - w.width / 2}px,${r.top + r.height / 2 - w.top - w.height / 2}px) scale(${r.width / w.width},${r.height / w.height})`, clipPath: up ? 'polygon(0% 100%,50% 0%,50% 0%,100% 100%)' : 'polygon(0% 0%,0% 0%,100% 0%,50% 100%)' }; };
 const full = up => ({ transform: 'none', clipPath: up ? 'polygon(0% 102%,0% 0%,102% 0%,102% 102%)' : 'polygon(0% 102%,0% 0%,102% 0%,102% 102%)' });
 function open(i, anim = true) {
-  const was = win.open; cur = i; fill(i); if (!was) { win.classList.remove('max'); win.showModal(); world?.visible(false); } body.querySelector('.sc-info').focus({ preventScroll: true }); count(items[i].id); visit(items[i].id);
+  const was = win.open; if (poster.open) poster.close(); cur = i; fill(i); if (!was) { win.classList.remove('max'); win.showModal(); world?.visible(false); } body.querySelector('.sc-info').focus({ preventScroll: true }); count(items[i].id); visit(items[i].id);
   if (!was && anim && !still.matches) { const s = small(i); s && win.animate([s, full(geo[i].up)], { duration: 340, easing: 'cubic-bezier(.2,.85,.25,1)' }); }
 }
 let closing = false;
 function close() {
-  if (!win.open || closing) return; const i = cur, end = () => { closing = false; win.close(); cur = -1; world?.visible(true); bloom(); items[i].el.focus({ preventScroll: true }); };
+  if (poster.open) poster.close(); if (!win.open || closing) return; const i = cur, end = () => { closing = false; win.close(); cur = -1; world?.visible(true); bloom(); items[i].el.focus({ preventScroll: true }); };
   if (still.matches || win.classList.contains('max')) return end(); const s = small(i); if (!s) return end(); closing = true; const a = win.animate([full(), s], { duration: 200, easing: 'ease-in', fill: 'forwards' }); a.onfinish = () => { end(); a.cancel(); };
 }
 const setHash = h => { try { history.replaceState(null, '', h || location.pathname + location.search); } catch { location.hash = h; } };

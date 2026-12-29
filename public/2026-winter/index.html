@@ -63,6 +63,13 @@
     <div class="sc-body" id="sc-body" tabindex="-1"></div>
     <div class="sc-turn"><button type="button" id="sc-prev"></button><button type="button" id="sc-next"></button></div>
   </dialog>
+  <dialog class="sc-poster" id="sc-poster" aria-labelledby="sc-poster-name">
+    <div class="sc-bar"><span id="sc-poster-name"></span>
+      <button type="button" id="sc-poster-zoom" aria-pressed="false">放大</button>
+      <button type="button" id="sc-poster-close" aria-label="關閉海報"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="sc-sheet" id="sc-sheet" tabindex="0"></div>
+  </dialog>
 </div>
 <script src="data.js"></script>
 <script src="showcase.js"></script>

@@ -7,6 +7,7 @@
    id        網址用的英文代號，例如 cable → 網址最後會是 #cable（不能重複）
    name      作品名稱
    image     圖片路徑，放在 images/works/ 裡。16:9 主視覺最適合
+   poster    海報路徑，放在 images/posters/ 裡。有填才會出現「看海報」按鈕，直式、寬 1360 左右最清楚
    cutout    true = 去背的角色圖（PNG / WebP），角色會站出碎片外
    backdrop  去背角色後面的底色
    focus     裁切時要留住的位置，例如 '50% 30%'（左右 上下）
@@ -57,6 +58,7 @@ window.SHOWCASE = {
       id: 'starve-to-death',
       name: 'Starve To Death',
       image: 'images/works/starve-to-death.webp',
+      poster: 'images/posters/starve-to-death.webp',
       focus: '62% 50%',
       course: 'unity',
       tagline: '餵飽你的客人，否則，今晚的最後一道菜就是你。',
@@ -68,6 +70,7 @@ window.SHOWCASE = {
       id: 'frog-rush',
       name: 'FROG RUSH',
       image: 'images/works/frog-rush.webp',
+      poster: 'images/posters/frog-rush.webp',
       focus: '60% 45%',
       course: 'unity',
       tagline: '你，是隻青蛙。',
@@ -80,6 +83,7 @@ window.SHOWCASE = {
       id: 'origin',
       name: '起源：覆寫協議',
       image: 'images/works/origin.webp',
+      poster: 'images/posters/origin.webp',
       focus: '46% 50%',
       course: 'unity',
       tagline: '這張早已寫壞的世界，該被擦淨重寫，還是另有答案？',
@@ -91,6 +95,7 @@ window.SHOWCASE = {
       id: 'uia',
       name: 'UNREAL 時空管理局（UIA）',
       image: 'images/works/uia.webp',
+      poster: 'images/posters/uia.webp',
       focus: '56% 48%',
       course: 'metaverse',
       genre: '多人非對稱社交推理派對遊戲',
@@ -103,6 +108,7 @@ window.SHOWCASE = {
       id: 'astral-light-ii',
       name: '星光奶蛙II',
       image: 'images/works/astral-light-ii.webp',
+      poster: 'images/posters/astral-light-ii.webp',
       focus: '50% 50%',
       course: 'metaverse',
       tagline: '這趟宇宙冒險，最危險的可能是你的隊友！',
@@ -119,6 +125,7 @@ window.SHOWCASE = {
       id: 'entra',
       name: 'ENTRA',
       image: 'images/works/entra.webp',
+      poster: 'images/posters/entra.webp',
       focus: '52% 50%',
       course: 'team',
       tagline: '奪取他們的色彩　粉碎他們的信仰',
