@@ -12,6 +12,7 @@ NYCU GDC 期末成果展示網站。
 - Cloudflare Worker（`worker/src/index.js`）處理 API 請求（如作品瀏覽次數統計）
 - 瀏覽次數儲存於 Cloudflare KV（`VIEWS_KV`）
 - 透過 [Wrangler](https://developers.cloudflare.com/workers/wrangler/) 部署
+- 2026 冬季展放在 `public/2026-winter/`，網址是 `/2026-winter/`，次數存在另外的 `WINTER_VIEWS`。換內容和部署的步驟寫在 [docs/2026-winter.md](docs/2026-winter.md)
 
 ## 開發
 

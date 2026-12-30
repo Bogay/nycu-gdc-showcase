@@ -1,0 +1,199 @@
+/* 全部收在 .sc 底下，搬進官網時不會蓋到官網原本的 .window、.button、header */
+.sc{--paper:#ece8e0;--ink:#17151f;--deep:#3f328f;--field:#5344a2;--edge:#b5f1fb;--night:#0b0914;
+  --c1:#546375;--c2:#e4e9f2;--c3:#93aac1;--c5:#ff9100;
+  color-scheme:light;font-family:'Rubik','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:var(--deep);overflow-x:clip}
+body{margin:0;background:#3f328f}
+.sc *,.sc *::before,.sc *::after{box-sizing:border-box;min-width:0}
+.sc button{font:inherit;color:inherit;cursor:pointer}
+.sc :focus-visible{outline:3px solid var(--c5);outline-offset:3px}
+.sc [hidden]{display:none!important}
+
+/* ── 入口 ── */
+.sc-stage{position:relative;height:100svh;min-height:680px;background:var(--paper);overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.sc-world,.sc-world canvas,.sc-world img,.sc-lens{position:absolute;inset:0;width:100%;height:100%}
+.sc-world img{object-fit:cover;object-position:50% 100%}
+.sc-world canvas{opacity:0}
+.sc.live .sc-world canvas{opacity:1}
+.sc-lens{opacity:0;overflow:hidden}
+.sc.live:not(.intro) .sc-lens{opacity:1}
+.sc-lens polygon{fill:none;stroke:var(--edge);stroke-width:4;stroke-linejoin:round}
+
+.sc-top{position:absolute;inset:0 0 auto;height:44px;padding-left:var(--gut,24px);display:flex;align-items:center;gap:20px;z-index:20;font-weight:600}
+.sc-home{color:inherit;text-decoration:none;margin-right:auto;font-size:18px;padding:8px 0}
+.sc-link{background:#fff;border:1px solid var(--c2);border-radius:32px;padding:3px 14px 4px;font-weight:500!important;font-size:15px!important}
+/* 官網右上角的暫停鍵 */
+.sc-pause{height:44px;width:150px;padding:0 20px 0 44px;border:0;background:var(--c5);clip-path:path('M0 0H400V44H56C34 44 26 36 18 24Z');display:flex;align-items:center;justify-content:flex-end;gap:10px;font-weight:600!important;font-size:15px!important}
+.sc-pause i{width:16px;height:16px;border:solid #fff;border-width:0 5px}
+.sc-pause[aria-pressed=true] i{border-color:transparent transparent transparent #fff;border-width:8px 0 8px 14px;width:0;height:0}
+.sc-pause:focus-visible{outline-offset:-6px;outline-color:var(--ink)}
+
+.sc-title{position:absolute;left:var(--gut,24px);top:clamp(58px,8svh,96px);z-index:3;pointer-events:none}
+.sc-title h1{font:600 var(--fs,96px)/1.02 'Source Serif 4','Noto Serif TC',Georgia,serif;letter-spacing:-.015em;margin:0;white-space:nowrap}
+.sc-title h1 span{position:relative;display:inline-block}
+/* 標題壓到色帶的那一段反白，跟海報一樣 */
+.sc.live .sc-title h1 span::after{content:attr(data-t);position:absolute;inset:0;color:#f1eef4;clip-path:inset(-10% -10% -20% var(--bx,200%))}
+.sc-when{margin:.5em 0 0;font-size:clamp(15px,1.25vw,19px);font-weight:600;line-height:1.45}
+.sc-when b{display:block;font-size:1.75em;line-height:1.25;font-weight:700}
+
+.sc-hint{margin:.35em 0 0;font-size:15px;line-height:1.5}
+.sc-flower{height:1.25em;width:auto;vertical-align:-.28em;margin-right:.35em}
+#sc-reset{margin:36px 0 0;color:var(--ink)}
+
+/* ── 碎片 ── */
+.sc-strip{list-style:none;margin:0;padding:0;position:absolute;inset:0;z-index:4;pointer-events:none}
+.sc-strip a{position:absolute;display:block;color:var(--ink);text-decoration:none;outline:0;width:var(--s);height:calc(var(--s)*.866)}
+.sc .sc-strip a:focus-visible{outline:0}
+.sc-strip a>*{position:absolute}
+.sc-vis{left:-15%;top:-4%;width:130%;height:108%;clip-path:var(--tri);background:var(--edge);transition:clip-path .28s cubic-bezier(.2,.8,.2,1)}
+.sc-art{position:absolute;inset:0;clip-path:var(--trii);background:var(--night);transition:clip-path .28s cubic-bezier(.2,.8,.2,1)}
+.sc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+.sc-cut{left:50%;top:var(--cy,-8%);height:112%;width:auto;max-width:none;transform:translateX(-50%);transition:transform .28s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sc-hit{inset:0;clip-path:var(--hit);pointer-events:auto;z-index:9}
+.sc-name{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(var(--s)*.98);bottom:-22px;padding:5px 14px 6px;background:#fff;border:1px solid var(--c2);border-radius:8px;box-shadow:4px 4px var(--c3);text-align:center;font-weight:600;font-size:16px;line-height:1.35;pointer-events:auto;z-index:8;transition:background .15s,box-shadow .15s}
+.sc-name small{display:block;font-size:13px;font-weight:500;color:var(--c1);line-height:1.3}
+.sc-name span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.down .sc-name{bottom:auto;top:-26px}
+/* 還沒有作品的課程：看得到，點不開 */
+.sc-strip a:not([href]) *{pointer-events:none}
+.sc-strip a:not([href]) .sc-vis{background:var(--c3)}
+.sc-strip a:not([href]) .sc-art img{opacity:.6}
+.sc-strip a:not([href]) .sc-name{background:var(--c2);box-shadow:none;color:var(--c1)}
+@media(hover:hover){.sc-strip a:hover .sc-vis{clip-path:var(--rec)}.sc-strip a:hover .sc-art{clip-path:var(--reci)}.sc-strip a:hover .sc-vis{z-index:6}.sc-strip a:hover .sc-cut{z-index:7;transform:translateX(-50%) scale(1.06)}.sc-strip a:hover .sc-name{background:var(--c5);border-color:var(--c5);box-shadow:4px 4px var(--ink)}.sc-strip a:hover small{color:var(--ink)}}
+.sc-strip a:focus-visible .sc-vis{clip-path:var(--rec);z-index:6}
+.sc-strip a:focus-visible .sc-art{clip-path:var(--reci)}
+.sc-strip a:focus-visible .sc-cut{z-index:7}
+.sc-strip a:focus-visible .sc-name{background:var(--c5);border-color:var(--c5);box-shadow:4px 4px var(--ink);outline:3px solid var(--ink);outline-offset:2px}
+.sc-strip a:focus-visible small{color:var(--ink)}
+
+/* ── 開場 ── */
+.sc-skip{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:30;padding:10px 24px;border:1px solid var(--c2);border-radius:32px;background:#fff;font-weight:600!important;display:none}
+.sc.intro .sc-skip{display:block}
+.sc-title,.sc-strip,.sc-top>*{transition:opacity .3s}
+.sc.intro .sc-title,.sc.intro .sc-strip,.sc.intro .sc-top>*{opacity:0;pointer-events:none}
+.sc.intro .sc-strip *{pointer-events:none}
+.sc.intro .sc-stage{background:var(--night)}
+.sc.intro .sc-world img{opacity:0}
+
+/* ── 當天流程 ── */
+.sc-day{background:var(--deep);color:#f1eef4;padding:clamp(40px,6vw,80px) var(--gut,24px)}
+.sc-day h2{font-size:28px;line-height:1.2;margin:0 0 20px;font-weight:600}
+.sc-day dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
+.sc-day dt{font-size:32px;font-weight:600;line-height:1.2;color:#ffb27a}
+.sc-day dd{margin:4px 0 0}
+.sc-note{margin:0 0 32px;padding:10px 16px;border:1px dashed #a79ae0;border-radius:8px;font-size:15px;width:fit-content}
+
+/* ── 官網頁尾 ── */
+.sc-join{position:relative;overflow:hidden;background:var(--c3);text-align:center;padding:76px 24px}
+.sc-join p{position:relative;margin:0 0 18px;color:#fff;font-size:24px;line-height:1.4}
+.sc-join a{position:relative;display:inline-block;width:136px;padding:11px;margin:4px;border-radius:32px;background:var(--c2);color:var(--c1);text-decoration:none;font-weight:600;font-size:15px}
+.sc-join a.dark{background:var(--c1);color:#fff}
+.sc-join a:hover{background:var(--c5);color:var(--ink)}
+.sc-run{position:absolute;top:58px;left:0;white-space:nowrap;font-weight:900;font-size:80px;line-height:1.4;color:var(--c2);opacity:.14;animation:sc-run 25s linear infinite}
+.sc-run span{padding-right:30px}
+@keyframes sc-run{to{transform:translateX(-50%)}}
+.sc.still .sc-run{animation-play-state:paused}
+.sc-end{background:var(--c1);color:#fff;padding:36px var(--gut,24px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sc-end img{margin:-8px -6px}
+.sc-end p{margin:0;letter-spacing:.2em;line-height:1.4}
+.sc-end small{display:block;font-size:13px;letter-spacing:.12em}
+.sc-end nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 20px}
+.sc-end a{color:var(--c2);font-size:14px;padding:10px 0}
+
+/* ── 展開的視窗：官網的 .window ── */
+.sc-win{position:fixed;inset:0;margin:auto;padding:0;--w:min(1240px,calc(100vw - 48px));width:var(--w);height:min(calc(var(--w)*.36 + 154px),calc(100dvh - 48px));min-height:min(560px,calc(100dvh - 48px));border:1px solid var(--c2);border-radius:8px;background:#fff;color:var(--ink);box-shadow:6px 6px var(--c3);overflow:hidden}
+.sc-win[open]{display:flex;flex-direction:column}
+.sc-win::backdrop{background:#17151fb8}
+.sc-bar{flex:none;display:flex;align-items:center;gap:4px;height:46px;padding-left:18px;border-bottom:1px solid var(--c2);color:var(--c1);font-weight:500;font-size:15px}
+.sc-bar span{margin-right:auto}
+.sc-bar button{width:46px;height:45px;border:0;background:none;display:grid;place-items:center;color:var(--c1)}
+.sc-bar button:hover{background:var(--c2)}
+.sc-bar #sc-close:hover{background:var(--c5);color:var(--ink)}
+.sc-bar button:focus-visible{outline-offset:-4px}
+.sc-bar svg{width:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+/* 每件作品都是同一個骨架：左邊圖框和底下的深色條，右邊文字。少了欄位只會留白，不會改版面 */
+.sc-body{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.78fr) minmax(0,1fr)}
+.sc .sc-info:focus-visible{outline:0}
+.sc-frame{display:flex;flex-direction:column;background:var(--night)}
+.sc-pic{flex:0 1 auto;min-height:0;margin:0;aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--night)}
+.sc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.sc-pic.cut img{padding:14px}
+.sc-pic iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sc-strap{flex:1 0 54px;display:flex;align-items:center;gap:12px;padding:0 18px 0 8px;color:#dffafd;font-size:15px;line-height:1.3}
+.sc-strap img{height:46px;width:74px;object-fit:cover}
+.sc-views{margin:0 0 0 auto;font-size:14px;white-space:nowrap}
+.sc-text{display:flex;flex-direction:column}
+.sc-info{flex:1;overflow:auto;overscroll-behavior:contain;padding:22px 26px;mask-image:linear-gradient(#000 calc(100% - 18px),#0000)}
+.sc-group{margin:0;min-height:1.7em;color:var(--c1);font-size:15px;font-weight:500}
+.sc-text h2{font-size:27px;line-height:1.28;margin:0;font-weight:700;overflow-wrap:anywhere}
+.sc-group span{margin-left:.9em;padding-left:.9em;border-left:1px solid var(--c3)}
+.sc-tag{margin:8px 0 0;font-weight:500;line-height:1.5}
+.sc-shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.sc .sc-shots button{padding:0;border:2px solid var(--c2);border-radius:5px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
+.sc-shots img{width:100%;height:100%;object-fit:cover;display:block}
+.sc .sc-shots button:hover{border-color:var(--c3)}
+.sc .sc-shots button[aria-pressed=true]{border-color:var(--c5)}
+.sc-story{margin:0;white-space:pre-line}
+.sc-play{margin:0;padding-left:1.15em;line-height:1.55}
+.sc-play li{margin:0 0 4px}
+.sc-play li::marker{color:var(--c5)}
+.sc-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:16px 0 0}
+.sc-more div:nth-child(1){grid-column:1}.sc-more div:nth-child(2){grid-column:2}
+.sc-info h3{font-size:15px;color:var(--c1);margin:16px 0 4px;font-weight:600}
+.sc-more h3{margin-top:0}
+.sc-list{margin:0;padding:0;list-style:none;line-height:1.45}
+.sc-list li{display:flex;flex-wrap:wrap;gap:0 10px;padding:4px 0;align-items:baseline}
+.sc-list b{font-weight:600}
+.sc-list span{font-size:15px}
+.sc-list kbd{font:500 14px/1.5 'Rubik','Noto Sans TC',sans-serif;border:1px solid var(--c3);border-bottom-width:3px;border-radius:5px;padding:0 8px;text-align:center}
+.sc-go{flex:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:14px 26px 18px;min-height:78px}
+.sc-go:empty{display:none}
+.sc-go a{padding:10px 20px;border-radius:32px;font-weight:600;text-decoration:none;background:var(--c1);color:#fff;height:46px;white-space:nowrap}
+.sc-go a.main{background:var(--c5);color:var(--ink)}
+.sc-go a:hover{background:var(--ink);color:#fff}
+.sc-turn{flex:none;display:flex;border-top:1px solid var(--c2)}
+.sc-turn button{flex:1;height:52px;border:0;background:none;padding:0 18px;font-size:15px!important;font-weight:500!important;color:var(--c1)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.sc-turn button+button{text-align:right;border-left:1px solid var(--c2)}
+.sc-turn button:hover{background:var(--c2)}
+.sc-turn button:focus-visible{outline-offset:-4px}
+.sc-win.max{--w:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;border:0;box-shadow:none}
+.max .sc-body{grid-template-columns:minmax(0,1fr) 440px}
+.max .sc-pic{flex:1;aspect-ratio:auto}
+.max .sc-strap{flex:none;height:54px}
+
+/* ── 海報：蓋在視窗上面 ── */
+.sc-poster{position:fixed;inset:0;margin:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:0;background:var(--night);color:#fff;overflow:hidden}
+.sc-poster[open]{display:flex;flex-direction:column}
+.sc-poster .sc-bar{background:#fff}
+.sc-poster .sc-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-poster #sc-poster-zoom{width:auto;padding:0 16px;font-size:15px;font-weight:600;white-space:nowrap}
+.sc-poster #sc-poster-zoom[hidden]{display:none}
+.sc-sheet{flex:1;min-height:0;overflow:auto;display:grid;grid-template:100%/100%;place-items:center;overscroll-behavior:contain}
+.sc .sc-sheet:focus-visible{outline-offset:-4px}
+.sc-sheet img{display:block;max-width:100%;max-height:100%;cursor:zoom-in}
+.sc-sheet.big{display:block}
+.sc-sheet.big img{max-width:none;max-height:none;margin:auto;cursor:zoom-out}
+.sc-sheet p{padding:24px}
+
+@media(min-width:1000px){.sc-when br{display:none}.sc-when br+span{margin-left:1em}}
+@media(max-width:900px){#sc-max{display:none}}
+@media(max-width:1100px) and (orientation:landscape){.sc-go{gap:6px;padding-inline:14px}.sc-go a{padding:12px 10px;font-size:14px}}
+@media(max-width:900px) and (orientation:portrait){
+  .sc-win{height:min(860px,calc(100dvh - 48px))}
+  .sc-frame .sc-pic{flex:none}
+  .sc-body{grid-template:max-content minmax(0,1fr)/minmax(0,1fr)}
+  .sc-strap{flex:none;height:46px}
+  .sc-strap img{height:38px;width:62px}
+}
+@media(max-width:760px){
+  .sc-term{display:none}
+  .sc-hint{max-width:9.2em;font-size:14px}
+  .sc-pause{width:118px;padding-right:14px}
+  .sc-win{--w:calc(100vw - 20px);height:min(780px,calc(100dvh - 24px));min-height:0;box-shadow:4px 4px var(--c3)}
+  .sc-info{padding:14px 18px 20px}
+  .sc-text h2{font-size:23px}
+  .sc-go{padding:10px 18px 12px;min-height:68px;gap:8px}
+  .sc-go a{padding-inline:14px}
+  .sc-name{font-size:15px;padding-inline:10px}
+  .sc-end nav{margin:8px 0 0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sc *,.sc *::before,.sc *::after{transition:none!important;animation:none!important}}
