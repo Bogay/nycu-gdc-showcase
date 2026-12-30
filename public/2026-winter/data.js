@@ -135,6 +135,7 @@ window.SHOWCASE = {
       authors: [{ name: 'BrianGodd', role: '美術設計、視覺回饋、AI 系統' }, { name: 'Jimmy', role: '角色機制、武器機制' }],
       controls: [['WASD', '移動'], ['滑鼠', '轉動視角'], ['Space', '跳躍；貼牆再按可踢牆跳'], ['Ctrl', '蹲下；跑動中為滑鏟'], ['V', '踢擊'], ['左鍵', '攻擊'], ['長按右鍵', '蓄力；狙擊槍為開鏡'], ['F', '撿取能量方塊、取得武器'], ['長按 Q', '將武器轉換為能量'], ['E', '丟出武器，觸發離場技能'], ['Esc', '暫停、操作說明與設定']],
       shots: ['images/works/entra-1.webp', 'images/works/entra-2.webp'],
+      itch: 'https://briangodd.itch.io/entra',
     },
   ],
 };
