@@ -31,6 +31,12 @@ wrangler dev
 
 ## 部署
 
+合併或推送到 `main` 後，GitHub Actions 會自動部署（`.github/workflows/deploy.yml`）。要手動重跑，到 Actions 的 Deploy 按 **Run workflow**。
+
+repo 需要兩個 Actions secrets：`CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。
+
+也可以在自己的電腦部署：
+
 ```bash
 wrangler deploy
 ```
